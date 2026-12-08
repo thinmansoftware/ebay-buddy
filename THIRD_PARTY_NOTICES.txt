@@ -1,7 +1,7 @@
 Third-party production dependency license texts. Original licenses govern their code.
 
 ============================================================
-@hono/node-server@2.1.5 - LICENSE
+@hono/node-server@2.1.6 - LICENSE
 ============================================================
 MIT License
 
@@ -391,7 +391,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ============================================================
-cross-spawn@7.0.6 - LICENSE
+cross-spawn@7.1.1 - LICENSE
 ============================================================
 The MIT License (MIT)
 
@@ -1088,7 +1088,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ============================================================
-hono@4.13.13 - LICENSE
+hono@4.13.16 - LICENSE
 ============================================================
 MIT License
 
