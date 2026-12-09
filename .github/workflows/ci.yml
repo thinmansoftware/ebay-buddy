@@ -1,18 +1,29 @@
 name: Search and Gmail companion checks
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly, to catch a breaking change in a dependency or on a new runner image.
+    - cron: "23 9 * * 1"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        # engines.node is >=22; test both current LTS lines.
+        node: [22, 24]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: npm
       - uses: actions/setup-python@v5
         with:
@@ -22,4 +33,15 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: python -m unittest discover -s test -p 'test_*.py'
-      - run: npm pack --ignore-scripts
+      - name: Smoke test (built CLI over stdio, no credentials)
+        run: npm run smoke
+      - name: Smoke test the packed tarball (what npx installs)
+        shell: bash
+        run: |
+          npm pack
+          mkdir -p "$RUNNER_TEMP/packed"
+          cd "$RUNNER_TEMP/packed"
+          npm init -y > /dev/null
+          npm install --ignore-scripts "$GITHUB_WORKSPACE"/ebay-buddy-*.tgz
+          EBAY_BUDDY_SMOKE_BIN="$RUNNER_TEMP/packed/node_modules/ebay-buddy/dist/browse-core/cli.js" node "$GITHUB_WORKSPACE/test/smoke.mjs"
+          node "$GITHUB_WORKSPACE/scripts/verify-installed-core.mjs" "$RUNNER_TEMP/packed"

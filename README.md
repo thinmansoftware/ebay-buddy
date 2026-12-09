@@ -1,5 +1,39 @@
 # eBay Buddy
 
+[![thinmansoftware/ebay-buddy MCP server](https://glama.ai/mcp/servers/thinmansoftware/ebay-buddy/badges/score.svg)](https://glama.ai/mcp/servers/thinmansoftware/ebay-buddy)
+
+## Quick start
+
+eBay Buddy is an MCP server that lets an AI assistant search active eBay listings and inspect a single listing through eBay's Browse API. It is read-only and runs on your machine with your own eBay developer keys; nothing is bought, listed or changed on eBay.
+
+Add this to your MCP client's configuration (Claude Desktop, Cursor and similar clients use this `mcpServers` shape). It needs Node.js 22 or later.
+
+```json
+{
+  "mcpServers": {
+    "ebay-buddy": {
+      "command": "npx",
+      "args": ["-y", "ebay-buddy"],
+      "env": {
+        "EBAY_CLIENT_ID": "YOUR-EBAY-APP-ID",
+        "EBAY_CLIENT_SECRET": "YOUR-EBAY-CERT-ID",
+        "EBAY_ENV": "production"
+      }
+    }
+  }
+}
+```
+
+- `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET` are the App ID (Client ID) and Cert ID (Client Secret) of a keyset you create at the [eBay Developers Program](https://developer.ebay.com/my/keys). Both are required for search and item lookup.
+- `EBAY_ENV` is `sandbox` (the default) or `production`. Use the value that matches the keyset; real listings need a production keyset, and eBay may ask you to complete extra account steps before it enables one.
+- `EBAY_MARKETPLACE_ID` is optional and defaults to `EBAY_US`.
+
+The config file holds your secret, so keep it on your own machine and out of any repository or shared folder. Without credentials the server still starts, `get_connection_status` reports `credentials_configured: false`, and searches return an error. Ask your assistant to "check the eBay Buddy connection status" to confirm the keys were picked up, then try a search.
+
+The details below cover the HTTP transport, limits, safety rules and the optional Gmail companion.
+
+## About
+
 A free marketplace candidate combining **eBay listing search + the assistant's existing Gmail connection**. Find listings and request a brief of selected eBay seller email notices, with listing photos when exact item identity and a successful lookup are available. This release does not advertise automatic sale alerts. The MCP server exposes public Browse reads; the bundled Gmail workflow runs privately on the assistant host. This is an independent project, not an official eBay product or an eBay endorsement.
 
 `search_ebay` finds active listings; `get_ebay_item` inspects an exact result; `get_connection_status` reports configuration without making a provider call. Comic collectors can narrow by title, issue, variant and seller-provided grade/aspect filters. These are search terms and seller claims, not authenticated grades or appraisals. The same shared code serves HTTP and stdio; there are no host-specific eBay backends.
@@ -28,23 +62,23 @@ actual-host release gates.
 
 Use Node.js 22 or later, Python 3.10+ for companion/source qualification, and your **own** eBay developer application credentials, with the required Browse production access/permissions. Sandbox is the default. An application token does not grant seller-account access. eBay approval, availability, quotas and your runtime costs are your responsibility. No shared credentials or public hosted endpoint are included.
 
-From a reviewed source archive:
+The quickest route is the `npx -y ebay-buddy` configuration in Quick start. To install a fixed copy instead:
+
+```sh
+npm install --ignore-scripts ebay-buddy
+```
+
+The npm package contains only the Browse MCP server. The Gmail companion, skill and workflow documents live in this GitHub repository. To build and test from source:
 
 ```sh
 npm ci --ignore-scripts
 npm run check
 npm run build
 npm test
+npm run smoke
 ```
 
-Or initialize an isolated project before installing the exact supplied tarball:
-
-```sh
-npm init -y
-npm install --ignore-scripts /path/to/thinmansoftware-ebay-buddy-core-0.1.0-rc.10.tgz
-```
-
-The package/namespace is a proposal; it is not published to npm. Do not use an unverified `npx -y` package with a similar name. The `private: true` guard intentionally prevents accidental npm publication of this candidate.
+`npm run smoke` starts the built server over stdio with no eBay credentials and checks the tools and connection status without contacting eBay.
 
 Configure `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` and optionally `EBAY_ENV=production` and `EBAY_MARKETPLACE_ID=EBAY_US` in your host's masked secret/environment settings. Never put credentials in chat, command arguments, public JSON configs or a repository. No dotenv file is automatically loaded.
 
@@ -88,11 +122,12 @@ Gmail uses the assistant's own authorized connection. The bundled skill restrict
 
 To update, stop the host connection, review and install a new exact artifact, and retest discovery/search/item. To remove, disconnect the host, remove its command/URL configuration and secret entries, and uninstall/delete the local package. Revoke your own exposed credentials through eBay if needed. The Browse server stores no seller tokens or persistent application database. Requested Gmail briefs create no ledger. Only the excluded experimental alert commands store a private local SQLite ledger; if those were separately enabled, disconnect their routine/Gmail connection before removing that ledger and its artifacts.
 
-Source and dependency notices are included. The included source license is MIT; publisher rights and exact public release approval remain gated in PUBLICATION_GATES.md. Product privacy/terms/support pages and marketplace submission remain separate release gates. There is no paid plan or checkout for this portfolio release.
+The source license is MIT. Third-party dependency notices, the dependency inventory and the SBOM are in this GitHub repository (THIRD_PARTY_NOTICES.txt, dependency-inventory.json, sbom.cdx.json); the npm package installs its dependencies from npm under their own licenses. Product privacy/terms/support pages and marketplace submission remain separate release gates. There is no paid plan or checkout for this portfolio release.
 
 ## Companion location and prerequisite check
 
-A remote MCP installation does not install the companion onto an assistant host.
+A remote MCP installation does not install the companion onto an assistant host,
+and the npm package does not contain it; it is in this GitHub repository.
 Follow GROK_SETUP.md to place the verified archive in that host's private workspace.
 Run `python3 /absolute/package/root/companion/cli.py check`, then use that same
 absolute entrypoint for prepare-brief, render-brief and rank-search. JSON travels

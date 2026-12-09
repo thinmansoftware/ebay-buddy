@@ -20,21 +20,21 @@ const { StreamableHTTPClientTransport } = await moduleAt(
 );
 const cli = join(
   installation,
-  "node_modules/@thinmansoftware/ebay-buddy-core/dist/browse-core/cli.js",
+  "node_modules/ebay-buddy/dist/browse-core/cli.js",
 );
 const packageJson = JSON.parse(
   await readFile(
-    join(installation, "node_modules/@thinmansoftware/ebay-buddy-core/package.json"),
+    join(installation, "node_modules/ebay-buddy/package.json"),
     "utf8",
   ),
 );
 const { BROWSE_VERSION } = await import(
   pathToFileURL(
-    join(installation, "node_modules/@thinmansoftware/ebay-buddy-core/dist/browse-core/release.js"),
+    join(installation, "node_modules/ebay-buddy/dist/browse-core/release.js"),
   ).href
 );
 assert.equal(packageJson.version, BROWSE_VERSION);
-assert.match(BROWSE_VERSION, /^\d+\.\d+\.\d+-rc\.\d+$/);
+assert.match(BROWSE_VERSION, /^\d+\.\d+\.\d+(?:-rc\.\d+)?$/);
 assert.equal(packageJson.dependencies.zod, "4.6.7");
 const temp = await mkdtemp(join(tmpdir(), "ebay-pack-fixture-"));
 const fixture = join(temp, "provider.mjs");

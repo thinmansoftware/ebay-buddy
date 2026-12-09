@@ -1,9 +1,9 @@
 # Publication review
 
-This is a local review candidate, not a published package, marketplace listing or approved public service.
+The owner approved publishing the Browse MCP server to npm on 2026-12-09. It is not a marketplace listing or an approved public hosted service.
 
-- Proposed repository: `thinmansoftware/ebay-buddy`. Do not change visibility of the existing private source repository or copy its Git history. Verify repository/name ownership before creating or publishing.
-- Proposed package: `@thinmansoftware/ebay-buddy-core`, `0.1.0-rc.10`. Verify namespace and publisher rights. `private:true` remains a deliberate guard until exact publication authorization.
+- Repository: `thinmansoftware/ebay-buddy` (public). Do not change visibility of the existing private source repository or copy its Git history.
+- Package: `ebay-buddy` (unscoped), `0.1.0`. The npm package ships only the built server (`dist`), README, LICENSE and `npm-shrinkwrap.json`; the Gmail companion and documents stay in this repository. Publishing needs the owner's npm login.
 - Proposed license: MIT, copyright Thin Man Software contributors. This is a concrete review choice, not an assertion that all contributors' rights or distribution permissions have been cleared. Review original source/contributor rights and every packaged dependency and notice before publication.
 - Review the exact file manifest, source commit, artifact hashes, dependency inventory, secret/private-data scan and clean-install results. Public history starts clean. Never include private deployment state, real credentials/digests, caller state, seller grants/data or customer/Workroom/printer modules.
 - User-supplied eBay credentials require their own approved application/access and compliance with eBay's API policies. Packaging MIT code does not grant eBay API/data/image rights. No public service or shared BDC account is provided.
