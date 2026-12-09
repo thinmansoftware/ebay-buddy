@@ -1,10 +1,24 @@
 {
-  "name": "@thinmansoftware/ebay-buddy-core",
-  "version": "0.1.0-rc.10",
-  "private": true,
-  "description": "eBay listing search plus optional on-demand, read-only Gmail sale-notice briefs.",
+  "name": "ebay-buddy",
+  "version": "0.1.0",
+  "description": "Read-only eBay listing search and item lookup MCP server (eBay Browse API). Bring your own eBay developer keys.",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thinmansoftware/ebay-buddy.git"
+  },
+  "homepage": "https://github.com/thinmansoftware/ebay-buddy#readme",
+  "bugs": {
+    "url": "https://github.com/thinmansoftware/ebay-buddy/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ebay",
+    "ebay-browse-api"
+  ],
   "engines": {
     "node": ">=22"
   },
@@ -18,38 +32,19 @@
   },
   "files": [
     "dist",
-    "src",
     "README.md",
     "LICENSE",
-    "PUBLICATION_GATES.md",
-    "ROADMAP.md",
-    "GROK_SETUP.md",
-    "CLIENT_SETUP.md",
-    "THIRD_PARTY_NOTICES.txt",
-    "dependency-inventory.json",
-    "sbom.cdx.json",
-    "npm-shrinkwrap.json",
-    "GMAIL_WORKFLOW.md",
-    "PRIVACY.md",
-    "SUPPORT.md",
-    "plugin.json",
-    "GROK_ACCEPTANCE.md",
-    "companion/mail_watch.py",
-    "companion/render_brief.py",
-    "skills/ebay-mail-watch/SKILL.md",
-    "assets/icon.svg",
-    "companion/rank_search.py",
-    "companion/cli.py",
-    "scripts/check-prerequisites.mjs",
-    "mcp.template.json"
+    "npm-shrinkwrap.json"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && vitest run",
+    "smoke": "npm run build && node test/smoke.mjs",
     "lint": "eslint .",
     "check": "node scripts/check-prerequisites.mjs",
-    "pretest": "npm run check"
+    "pretest": "npm run check",
+    "prepack": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

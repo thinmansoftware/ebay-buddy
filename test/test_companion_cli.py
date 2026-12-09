@@ -24,7 +24,7 @@ class CompanionCLI(unittest.TestCase):
         status = json.loads(result.stdout)
         self.assertTrue(status['ready'])
         self.assertEqual(Path(status['package_root']), ROOT)
-        self.assertEqual(status['version'], '0.1.0-rc.10')
+        self.assertEqual(status['version'], '0.1.0')
         self.assertNotIn('environment', status)
 
     def test_prepare_and_render_work_outside_package(self):
