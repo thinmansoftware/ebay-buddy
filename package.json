@@ -1,7 +1,7 @@
 {
   "name": "ebay-buddy",
   "version": "0.1.0",
-  "description": "eBay listing search plus optional on-demand, read-only Gmail sale-notice briefs.",
+  "description": "Read-only eBay listing search and item lookup MCP server (eBay Browse API). Bring your own eBay developer keys.",
   "license": "MIT",
   "type": "module",
   "repository": {
